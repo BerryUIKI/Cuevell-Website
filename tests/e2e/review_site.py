@@ -18,9 +18,11 @@ import argparse
 import functools
 import http.server
 import os
+import re
 import socketserver
 import sys
 import threading
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -43,11 +45,26 @@ class QuietServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    # Tests can replace a file's body in memory (e.g. a simulated next deployment).
+    overrides: dict[str, bytes] = {}
+
     def translate_path(self, path: str) -> str:
         path = path.split("?", 1)[0].split("#", 1)[0]
         if path.startswith(BASE):
             path = path[len(BASE):] or "/"
         return super().translate_path(path)
+
+    def do_GET(self) -> None:
+        path = self.path.split("?", 1)[0]
+        body = self.overrides.get(path)
+        if body is None:
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/javascript; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def log_message(self, *args) -> None:
         pass
@@ -224,7 +241,48 @@ def main() -> int:
             offline_page.reload()
             check("Cuevell" in offline_page.title(), f"offline reload title: {offline_page.title()!r}")
             check(offline_page.locator("h1").count() == 1, "offline shell did not render")
+            # The shell and its styles/script/fonts must come from the cache, and
+            # the studio controls must still work while offline.
+            offline_page.locator(".modes button").nth(2).click()
+            check(offline_page.locator(".modes button").nth(2).get_attribute("aria-pressed") == "true", "offline studio control did not respond")
+            check(offline_page.locator(".photo").get_attribute("class") == "photo wide", "offline canvas mode did not switch artwork")
             offline.close()
+
+            # 9b. Cache update: a new build ships a new worker + cache, and the old
+            # cache is removed when the new worker activates. Simulate a deployment
+            # by swapping dist/sw.js for a worker with a different VERSION.
+            update = browser.new_context(viewport={"width": 390, "height": 900})
+            update_page = update.new_page()
+            update_page.goto(origin)
+            first_ready = update_page.evaluate(
+                "Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), 15000))])"
+            )
+            check(first_ready is True, "service worker did not become ready before update test")
+            caches_before = update_page.evaluate("caches.keys()")
+            check(len(caches_before) == 1 and caches_before[0].startswith("cuevell-"), f"unexpected caches before update: {caches_before}")
+            sw_path = DIST / "sw.js"
+            original_sw = sw_path.read_text(encoding="utf-8")
+            version_line = re.search(r"const VERSION = '[^']*';", original_sw).group(0)
+            updated_sw = original_sw.replace(version_line, "const VERSION = 'next-build-1';").encode("utf-8")
+            QuietHandler.overrides[f"{BASE}/sw.js"] = updated_sw
+            try:
+                update_page.evaluate("navigator.serviceWorker.getRegistration().then((r) => r && r.update())")
+                # The new worker installs (new cache appears), then activates and
+                # removes the previous build's cache. Poll from Python: a pending
+                # wait_for_function promise can be starved while a new worker
+                # claims the page.
+                deadline = time.time() + 15
+                keys: list[str] = []
+                while time.time() < deadline:
+                    keys = update_page.evaluate("caches.keys()")
+                    if "cuevell-next-build-1" in keys and caches_before[0] not in keys:
+                        break
+                    time.sleep(0.25)
+            finally:
+                QuietHandler.overrides.clear()
+            caches_after = update_page.evaluate("caches.keys()")
+            check(caches_after == ["cuevell-next-build-1"], f"stale cache survived a worker update: {caches_after}")
+            update.close()
 
             # 10. No console errors and no third-party requests.
             check(not errors, f"page errors: {errors}")
