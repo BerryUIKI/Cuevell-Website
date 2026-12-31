@@ -107,7 +107,29 @@ preview/          approved offline prototype (source of truth for the design)
 
 ## Not in scope
 
-No deployment configuration, no hosted relay, no credentials, no sign-in, no payment flow, no live model calls, no fabricated testimonials, usage statistics or download counts.
+No hosted relay, no credentials, no sign-in, no payment flow, no live model calls, no fabricated testimonials, usage statistics or download counts.
+
+## Static deployment
+
+Production is GitHub Pages with the domain `berryuiki.com` (Pages custom domain, HTTPS enforced) and the sub-path `/Cuevell-Website`, published by `.github/workflows/publish.yml` on manual `workflow_dispatch` from `main`. That workflow sets `SITE_URL=https://berryuiki.com` and `SITE_BASE=/Cuevell-Website`, runs the unit tests and `npm run build`, checks that the canonical URL appears in `dist/index.html` and uploads `dist/` with `actions/upload-pages-artifact`. No other runtime is needed: there is no server, function, database or secret.
+
+| Setting | Production value | Notes |
+| --- | --- | --- |
+| `SITE_URL` | `https://berryuiki.com` | Origin only, no path or trailing slash. Must match the Pages custom domain. |
+| `SITE_BASE` | `/Cuevell-Website` | Path the site is mounted at. Set `/` for a domain root; `astro.config.mjs`, `build-static.mjs`, `build-sw.mjs`, `BaseLayout` and the sitemap must all see the same value. |
+| `CUEVELL_RELEASES_SOURCE` | `github` | `github`, `snapshot`, `unavailable` or a fixture path. Production resolves the live API at build time; if the request fails or is rate-limited (HTTP 403) the build logs it and falls back to `data/releases-snapshot.json`. |
+| `CUEVELL_RELEASES_TIMEOUT_MS` | `8000` | GitHub API timeout. |
+
+Changing the domain or base path means updating the workflow `env` (and every build that produces deployable output) and redeploying. `SITE_URL` feeds canonical, Open Graph, Twitter, `robots.txt` and `sitemap.xml`; `SITE_BASE` feeds every asset URL, the service-worker scope and the precache list. A mismatch shows up as 404 assets or a wrong canonical URL, so check `dist/index.html` and `dist/robots.txt` after a host change.
+
+GitHub Pages serves `Cache-Control: max-age=600` for every file, including `sw.js` and `index.html`; custom `_headers` files are not applied on Pages. Cache behaviour therefore rests on the build output itself:
+
+- **Hashed assets** (`_astro/*.css|js|woff2|svg`, `assets/artwork/*-<width>.<format>`) get a new file name whenever their content changes, so a 10-minute browser cache is harmless.
+- **HTML** is network-first in the service worker: a deploy is picked up on the next online navigation.
+- **Service worker update**: `VERSION` is a hash of the built HTML plus the asset list, so every deploy produces a new `sw.js` and a new `cuevell-<VERSION>` cache. The new worker calls `skipWaiting()`, claims clients, and its `activate` handler deletes caches from earlier builds. The 10-minute HTTP cache on `sw.js` is the outer bound on how long a browser may keep using the previous worker after a deploy.
+- **Rollback**: revert the change on `main` (or revert the merge commit) and dispatch `Publish website` again; the workflow only runs from `main`. Because `sw.js` and its cache name are regenerated from that build's HTML, clients move back to the previous cache on their next load and the newer cache is deleted on activation. There is no separate hosting control plane to roll back.
+
+The page loads only same-origin scripts, styles, fonts and images, and has no inline event handlers. The one inline `<script>` is the pre-paint theme/locale bootstrap in `BaseLayout.astro`; a future `Content-Security-Policy` meta tag would need its hash (or a nonce) to keep that behavior.
 
 ## Local preview
 
