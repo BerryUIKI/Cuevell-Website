@@ -17,11 +17,13 @@
     "artwork": "node scripts/build-artwork.mjs",
     "static": "node scripts/build-static.mjs",
     "test:unit": "node --test \"tests/unit/*.test.{mjs,ts}\"",
-    "test:e2e": "python tests/e2e/run.py",
+    "test:e2e": "python tests/e2e/review_site.py",
     "check": "astro check",
     "preview:local": "node scripts/preview-server.mjs"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.10.1",
     "astro": "7.5.5",
     "sharp": "0.35.6",
     "subset-font": "^2.10.0",
