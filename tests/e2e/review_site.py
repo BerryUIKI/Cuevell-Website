@@ -183,7 +183,7 @@ def main() -> int:
             elif state == "cuevell-brand":
                 check(badge.get_attribute("data-release-state") == "verified", "current-brand badge missing")
                 check("/releases/tag/v0.3.0" in href, f"expected v0.3.0 release page, got {href}")
-                check("from Cuevell is v0.3.0" in page.locator('[data-slot="releaseText"]').inner_text(), "current-brand package sentence missing")
+                check("Cuevell v0.3.0" in page.locator('[data-slot="releaseText"]').inner_text(), "current-brand package sentence missing")
                 check("legacy" not in page.locator('[data-slot="releaseText"]').inner_text().lower(), "current Cuevell package described as legacy")
                 check(badge.inner_text().strip() == "Verified on GitHub Releases", f"current-brand badge: {badge.inner_text()!r}")
             else:

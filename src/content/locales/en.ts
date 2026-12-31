@@ -61,7 +61,7 @@ const en: LocaleCopy = {
     legacyText:
       'Earlier build: {name} {version} for Windows x64. It is a legacy package, not the upcoming Cuevell Desktop, and preview features may differ.',
     verifiedText:
-      'The latest verified Windows x64 package from {name} is {version}. Download it from GitHub Releases.',
+      'The verified Windows x64 package is {name} {version}. Download it from GitHub Releases.',
     linkTemplate: 'View {version} on GitHub ↗',
     legacyLinkTemplate: 'View {name} {version} on GitHub ↗',
     noStable: 'No stable Cuevell release has been published yet. Check GitHub Releases for updates.',

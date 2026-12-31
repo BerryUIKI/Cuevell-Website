@@ -54,7 +54,7 @@ const zhHant: LocaleCopy = {
     legacyBadge: '舊版發布',
     legacyText:
       '先前的版本：{name} {version}（Windows x64）。它屬於舊版安裝包，並非即將推出的 Cuevell Desktop，預覽功能可能有所不同。',
-    verifiedText: '來自 {name} 的最新已驗證 Windows x64 安裝包是 {version}，可在 GitHub Releases 下載。',
+    verifiedText: '經過驗證的 Windows x64 安裝包是 {name} {version}，可在 GitHub Releases 下載。',
     linkTemplate: '前往 GitHub 查看 {version} ↗',
     legacyLinkTemplate: '前往 GitHub 查看 {name} {version} ↗',
     noStable: 'Cuevell 尚未發布穩定版本，請留意 GitHub Releases 的更新。',

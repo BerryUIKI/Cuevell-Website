@@ -53,7 +53,7 @@ const ja: LocaleCopy = {
     verifiedBadge: 'GitHub Releases で確認済み',
     legacyBadge: '旧版リリース',
     legacyText: '以前のビルド：{name} {version}（Windows x64）。これは旧版パッケージであり、今後公開予定の Cuevell Desktop ではありません。プレビューの機能とは異なる場合があります。',
-    verifiedText: '{name} の最新の確認済み Windows x64 パッケージは {version} です。GitHub Releases からダウンロードできます。',
+    verifiedText: '確認済みの Windows x64 パッケージは {name} {version} です。GitHub Releases からダウンロードできます。',
     linkTemplate: 'GitHub で {version} を見る ↗',
     legacyLinkTemplate: 'GitHub で {name} {version} を見る ↗',
     noStable: 'Cuevell の安定版はまだ公開されていません。最新情報は GitHub Releases でご確認ください。',
