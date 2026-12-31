@@ -27,7 +27,6 @@ export interface LocaleCopy {
   navPricing: string;
   github: string;
   account: string;
-  accountShort: string;
   languageLabel: string;
   themeLabel: string;
   themeOptions: Record<ThemeChoice, string>;
@@ -56,12 +55,13 @@ export interface LocaleCopy {
   pricingNote: string;
   terms: [PricingTerm, PricingTerm, PricingTerm];
   downloadTitle: string;
-  statusAvailable: string;
   release: {
     verifiedBadge: string;
+    legacyBadge: string;
     legacyText: string;
     verifiedText: string;
     linkTemplate: string;
+    legacyLinkTemplate: string;
     noStable: string;
     noArtifact: string;
     unavailable: string;

@@ -13,7 +13,6 @@ const en: LocaleCopy = {
   navPricing: 'Pricing',
   github: 'GitHub ↗',
   account: 'CowBot account ↗',
-  accountShort: 'Account ↗',
   languageLabel: 'Language',
   themeLabel: 'Theme',
   themeOptions: { system: 'System', light: 'Light', dark: 'Dark' },
@@ -56,14 +55,15 @@ const en: LocaleCopy = {
     { title: 'Your own API key', body: 'Your chosen provider bills you directly.' },
   ],
   downloadTitle: 'Cuevell for Windows',
-  statusAvailable: 'Available',
   release: {
     verifiedBadge: 'Verified on GitHub Releases',
+    legacyBadge: 'Legacy release',
     legacyText:
-      'This page previews the new design. The available Windows x64 package is {name} {version}. Preview features may differ.',
+      'Earlier build: {name} {version} for Windows x64. It is a legacy package, not the upcoming Cuevell Desktop, and preview features may differ.',
     verifiedText:
-      'The verified Windows x64 package is {name} {version}. Download it from GitHub Releases.',
+      'The latest verified Windows x64 package from {name} is {version}. Download it from GitHub Releases.',
     linkTemplate: 'View {version} on GitHub ↗',
+    legacyLinkTemplate: 'View {name} {version} on GitHub ↗',
     noStable: 'No stable Cuevell release has been published yet. Check GitHub Releases for updates.',
     noArtifact:
       'The latest stable release {version} does not include a verified Windows x64 package yet.',
