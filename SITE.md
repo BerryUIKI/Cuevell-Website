@@ -97,3 +97,7 @@ preview/          approved offline prototype (source of truth for the design)
 ## Not in scope
 
 No deployment configuration, no hosted relay, no credentials, no sign-in, no payment flow, no live model calls, no fabricated testimonials, usage statistics or download counts.
+
+## Local preview
+
+`npm run build` then `npm run preview:local` serves `dist/` on http://localhost:4322/ without any framework server. The production build uses the GitHub Pages base (`/Cuevell-Website`); for a local root build use `SITE_BASE=/ SITE_URL=http://localhost:4322 npm run build`. The preview server accepts both forms of the path.

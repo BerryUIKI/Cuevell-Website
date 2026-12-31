@@ -18,7 +18,8 @@
     "static": "node scripts/build-static.mjs",
     "test:unit": "node --test \"tests/unit/*.test.{mjs,ts}\"",
     "test:e2e": "python tests/e2e/run.py",
-    "check": "astro check"
+    "check": "astro check",
+    "preview:local": "node scripts/preview-server.mjs"
   },
   "devDependencies": {
     "astro": "7.5.5",
