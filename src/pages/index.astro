@@ -20,7 +20,7 @@ const siteOrigin = `${siteUrl}${base === '/' ? '' : base}`;
 <BaseLayout copy={copy} locale={locale} ogLocale={copy.ogLocale} siteOrigin={siteOrigin}>
   <a class="skip-link" href="#main" data-slot="skip">{copy.skip}</a>
   <SiteHeader copy={copy} locale={locale} />
-  <main id="main">
+  <main id="main" tabindex="-1" data-skip-target>
     <span id="top"></span>
     <HeroSection copy={copy} />
     <StudioSection copy={copy} />
