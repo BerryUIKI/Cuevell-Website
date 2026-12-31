@@ -12,3 +12,5 @@ Public, static-first website for [Cuevell Desktop](https://github.com/BerryUIKI/
 ## Boundaries
 
 Publish only public content and client code. Exclude provider credentials, relay logic, private deployment configuration and unpublished product data. Keep the online creation app outside the initial scope. Visual implementation follows UX review.
+
+[Homepage design handoff](HANDOFF.md) · [Desktop preview](en-1440.png) · [Mobile preview](zh-Hans-390.png)
