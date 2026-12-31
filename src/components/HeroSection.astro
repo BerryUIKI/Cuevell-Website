@@ -1,0 +1,39 @@
+---
+import ResponsivePicture from './ResponsivePicture.astro';
+import { triptychSources } from '../lib/artwork.ts';
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+const triptych = triptychSources();
+---
+
+<section class="wrap hero" aria-labelledby="hero-title">
+  <div>
+    <small><i class="eyebrow-dot" aria-hidden="true"></i> CUEVELL &nbsp; / &nbsp; DESKTOP PREVIEW</small>
+    <h1 id="hero-title" data-slot="title">{copy.title[0]}<span>{copy.title[1]}</span></h1>
+    <p data-slot="intro">{copy.intro}</p>
+    <div class="actions">
+      <a class="button" href="#download" data-slot="get">{copy.get}</a>
+      <a href="#studio" data-slot="explore">{copy.explore}</a>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure class="triptych">
+      <ResponsivePicture
+        sources={triptych}
+        alt={copy.galleryAlt}
+        sizes="(max-width: 760px) 89vw, (max-width: 1376px) 44vw, 600px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+    <div class="caption">
+      <b>01 &nbsp; / &nbsp; SIROCCO</b>
+      <span data-slot="art">{copy.art}</span>
+    </div>
+  </div>
+</section>

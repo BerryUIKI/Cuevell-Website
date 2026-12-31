@@ -1,0 +1,27 @@
+---
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="wrap duo" id="pricing" aria-labelledby="pricing-title">
+  <div>
+    <small>03 &nbsp; / &nbsp; PRICING</small>
+    <h2 id="pricing-title" data-slot="pricingTitle">{copy.pricingTitle[0]}<br />{copy.pricingTitle[1]}</h2>
+    <p class="pricing-note" data-slot="pricingNote">{copy.pricingNote}</p>
+  </div>
+  <div id="terms">
+    {
+      copy.terms.map((term, index) => (
+        <div class="line" data-term={index}>
+          <b data-slot={`termTitle${index}`}>{term.title}</b>
+          <p data-slot={`termBody${index}`}>{term.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

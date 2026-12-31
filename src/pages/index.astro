@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import StudioSection from '../components/StudioSection.astro';
+import WorkSection from '../components/WorkSection.astro';
+import PricingSection from '../components/PricingSection.astro';
+import DownloadSection from '../components/DownloadSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { DEFAULT_LOCALE, LOCALE_CODES, getCopy } from '../content/locales/index.ts';
+
+const locale = DEFAULT_LOCALE;
+const copy = getCopy(locale);
+
+const siteUrl = (process.env.SITE_URL ?? 'https://berryuiki.github.io').replace(/\/+$/, '');
+const base = (process.env.SITE_BASE ?? '/Cuevell-Website').replace(/\/+$/, '');
+const siteOrigin = `${siteUrl}${base === '/' ? '' : base}`;
+---
+
+<BaseLayout copy={copy} locale={locale} ogLocale={copy.ogLocale} siteOrigin={siteOrigin}>
+  <a class="skip-link" href="#main" data-slot="skip">{copy.skip}</a>
+  <SiteHeader copy={copy} locale={locale} />
+  <main id="main">
+    <span id="top"></span>
+    <HeroSection copy={copy} />
+    <StudioSection copy={copy} />
+    <WorkSection copy={copy} />
+    <PricingSection copy={copy} />
+    <DownloadSection copy={copy} />
+  </main>
+  <SiteFooter copy={copy} />
+  <script>
+    import '../scripts/home.ts';
+    import '../scripts/sw-register.ts';
+  </script>
+</BaseLayout>
