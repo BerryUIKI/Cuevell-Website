@@ -1,0 +1,18 @@
+[
+  {
+    "tag_name": "v0.3.0",
+    "name": "v0.3.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T00:00:00Z",
+    "html_url": "https://github.com/BerryUIKI/Cuevell/releases/tag/v0.3.0",
+    "assets": [
+      {
+        "name": "Cuevell-v0.3.0-windows-x64.zip",
+        "state": "uploaded",
+        "size": 150000000,
+        "browser_download_url": "https://github.com/BerryUIKI/Cuevell/releases/download/v0.3.0/Cuevell-v0.3.0-windows-x64.zip"
+      }
+    ]
+  }
+]

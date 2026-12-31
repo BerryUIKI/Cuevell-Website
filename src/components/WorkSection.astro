@@ -1,0 +1,25 @@
+---
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="wrap duo" id="work" aria-labelledby="work-title">
+  <div>
+    <small>02 &nbsp; / &nbsp; WORK</small>
+    <h2 id="work-title" data-slot="workTitle">{copy.workTitle}</h2>
+    <p data-slot="workBody">{copy.workBody}</p>
+    <span class="status-tag" data-slot="workStatus">{copy.workStatus}</span>
+  </div>
+  <div class="paper">
+    <small>SIROCCO &nbsp; / &nbsp; WORK</small>
+    <h3 data-slot="campaign">{copy.campaign}</h3>
+    <div class="line" data-slot="plan">{copy.plan}</div>
+    <div class="line" data-slot="approval">{copy.approval}</div>
+    <div class="line" data-slot="deliver">{copy.deliver}</div>
+  </div>
+</section>
