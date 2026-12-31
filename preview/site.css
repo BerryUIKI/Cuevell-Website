@@ -18,3 +18,7 @@ aside{padding:32px}aside p{font-size:18px;color:var(--ink)}.line{padding:16px 0;
 @media(max-width:1000px){nav{display:none}.desk{grid-template-columns:1fr 40%}.actions{gap:14px;font-size:14px}.button{padding:13px}}
 @media(max-width:760px){header{height:72px;gap:4px}.brand{width:103px}.tools{gap:2px;font-size:12px}.tools select{padding:3px}.account{display:none}.hero,.duo,.desk{grid-template-columns:1fr;gap:32px}.hero,.duo,#studio,#download{padding:52px 0}h1{font-size:10.7vw;margin:20px 0}.actions{margin-top:24px;flex-wrap:wrap}.caption{font-size:10px;gap:8px}.caption span{text-align:right}.bar{padding:0 12px;gap:8px}.bar span{font-size:10px}.modes button{padding:8px 14px}.desk{gap:0}.photo{height:320px}.wide{height:auto}aside,.paper{padding:22px}footer{flex-wrap:wrap;height:auto;padding:32px 0;gap:14px}footer .brand{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h2{text-wrap:balance}
+@media(max-width:1000px){header{flex-wrap:wrap;height:auto;gap:8px;padding:16px 0}nav{display:flex;order:3;width:100%;justify-content:space-between;margin:6px 0 0;gap:6px;font-size:13px}html:not([lang=en]) h1{font-size:3.8vw}}
+@media(max-width:760px){html:not([lang=en]) h1{font-size:8.8vw}html:not([lang=en]) h2{font-size:7.3vw}.tools select{max-width:100px}.actions{font-size:13px;gap:10px}}
+.hero p{text-wrap:balance} .actions a{min-height:44px;display:inline-flex;align-items:center} .modes button{min-height:44px}
