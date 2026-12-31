@@ -625,6 +625,7 @@ h3 {
   letter-spacing: 0.03em;
   opacity: 0.9;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 /* ---------- Footer ---------- */
