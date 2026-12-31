@@ -57,6 +57,25 @@ a:hover {
   outline-offset: var(--focus-offset);
 }
 
+/* The download band is brand blue in every theme. A blue ring would vanish on
+   it, so use the white ink colour for controls inside that band. */
+#download :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Forced-colors (Windows High Contrast) removes background images and some
+   background fills; keep the selected mode and thumb visible with borders
+   instead of colour alone. */
+@media (forced-colors: active) {
+  .modes [aria-pressed='true'] {
+    border: 1px solid Highlight;
+  }
+
+  .thumbs [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+
 .wrap {
   width: min(var(--gutter), var(--container));
   margin-inline: auto;
@@ -201,6 +220,11 @@ nav {
 
 .skip-link:focus {
   top: 12px;
+}
+
+/* The skip target receives programmatic focus only; do not draw a ring around the page body. */
+main[data-skip-target]:focus {
+  outline: none;
 }
 
 /* ---------- Headings and copy ---------- */
