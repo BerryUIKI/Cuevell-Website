@@ -9,20 +9,29 @@ Run from the repository root. Node.js 22.12+ is required.
 ```bash
 npm install --ignore-scripts    # install dependencies (no package install scripts)
 npm run dev                     # http://localhost:4321 with hot reload
-npm run build                   # prepare data, build dist/, emit the service worker
+npm run build                   # prepare data, build dist/, emit + verify the service worker
 npm run preview                 # serve dist/ locally
-npm run test:unit               # release-verification and locale unit tests
+npm run test:unit               # release-verification, snapshot and locale unit tests
 npm run test:e2e                # Playwright review of dist/ (needs `uv` and Edge or Chromium)
+npm run check                   # astro check diagnostics
 ```
 
-Review the release fallback states by building with a fixture source, then passing the same label:
+Review the release fallback states by building with a fixture source, then passing the same label (the label is the state name used by the build):
 
 ```bash
 CUEVELL_RELEASES_SOURCE=tests/fixtures/releases-missing.json npm run build
 uv run --with playwright python tests/e2e/review_site.py --state missing
 CUEVELL_RELEASES_SOURCE=unavailable npm run build
 uv run --with playwright python tests/e2e/review_site.py --state unavailable
+CUEVELL_RELEASES_SOURCE=tests/fixtures/releases-cuevell-brand.json npm run build
+uv run --with playwright python tests/e2e/review_site.py --state cuevell-brand
+CUEVELL_RELEASES_SOURCE=tests/fixtures/releases-no-windows-artifact.json npm run build
+uv run --with playwright python tests/e2e/review_site.py --state no-windows-artifact
 ```
+
+The review checks 20 locale/width combinations for horizontal overflow, the three studio modes and frame selector, light/dark/system themes, locale and theme persistence, keyboard focus (skip link first, visible outline), reduced motion, the release-state contract, offline reload with working studio controls, cache replacement when a new worker is deployed, no console errors and no third-party requests. Use `--screens` to write full-page screenshots to `tests/e2e/artifacts/` (ignored by git).
+
+`npm run check` runs `astro check` over the `.astro` and `.ts` sources.
 
 Fixtures live in `tests/fixtures/`: `releases-verified.json` (legacy v0.1.2), `releases-cuevell-brand.json` (current-brand package), `releases-missing.json` (prerelease only) and `releases-no-windows-artifact.json` (source archive only).
 
@@ -45,6 +54,8 @@ Fixtures live in `tests/fixtures/`: `releases-verified.json` (legacy v0.1.2), `r
 ## Release verification (`scripts/release-lib.mjs`)
 
 The download section only links to a release page when the build verified that the latest stable (non-draft, non-prerelease) `BerryUIKI/Cuevell` release contains an uploaded Windows x64 package (`Cuevell-vX.Y.Z-windows-x64.zip` or the legacy `Berry-AI-Studio-vX.Y.Z-windows-x64.zip`) with a matching version and a `github.com/BerryUIKI/Cuevell/releases/...` URL. Otherwise the page renders an honest `missing` or `unavailable` state that links to the releases list. Source archives, drafts, prereleases and brand releases are never offered.
+
+A verified package that still carries the earlier `Berry-AI-Studio-` name is labelled as a **legacy release** in the badge, status sentence and link text in every locale, and the copy states that it is not the upcoming Cuevell Desktop. A `Cuevell-` package is shown as the current product. The link always targets the release page on GitHub, never a raw artifact URL, so the package, checksum and notes are reviewed on GitHub first.
 
 If the live API fails at build time, the build falls back to the committed snapshot in `data/releases-snapshot.json`. Refresh the snapshot after a product release:
 
