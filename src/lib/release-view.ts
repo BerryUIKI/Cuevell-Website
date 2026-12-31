@@ -38,6 +38,8 @@ export type ReleaseState =
 
 export interface DownloadView {
   kind: 'verified' | 'missing' | 'unavailable';
+  /** `legacy` when a verified package still carries the earlier Berry AI Studio name. */
+  brand?: 'cuevell' | 'legacy';
   /** Short status tag shown next to the Windows / x64 label. */
   badge: string;
   /** Sentence describing the release status. */
@@ -61,13 +63,20 @@ export function buildDownloadView(copy: LocaleCopy, state: ReleaseState): Downlo
   const strings = copy.release;
   if (state.state === 'verified') {
     const verified = state.release;
-    const textTemplate = verified.brand === 'legacy' ? strings.legacyText : strings.verifiedText;
+    const isLegacy = verified.brand === 'legacy';
     return {
       kind: 'verified',
-      badge: copy.statusAvailable,
-      text: fill(textTemplate, { name: verified.packageName, version: verified.tag }),
+      brand: verified.brand,
+      badge: isLegacy ? strings.legacyBadge : strings.verifiedBadge,
+      text: fill(isLegacy ? strings.legacyText : strings.verifiedText, {
+        name: verified.packageName,
+        version: verified.tag,
+      }),
       href: verified.pageUrl,
-      linkText: fill(strings.linkTemplate, { version: verified.tag }),
+      linkText: fill(isLegacy ? strings.legacyLinkTemplate : strings.linkTemplate, {
+        name: verified.packageName,
+        version: verified.tag,
+      }),
       version: verified.tag,
     };
   }

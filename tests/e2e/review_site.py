@@ -165,7 +165,8 @@ def main() -> int:
             thumbs_label = page.locator(".thumbs").get_attribute("aria-label")
             check(thumbs_label == "フレームを選択", f"thumbs group label: {thumbs_label!r}")
 
-            # 6. Download section contract per release state.
+            # 6. Download section contract per release state (English copy).
+            page.select_option("#locale", "en")
             badge = page.locator(".status-badge")
             link = page.locator('[data-slot="releaseLink"]')
             href = link.get_attribute("href") or ""
@@ -177,6 +178,14 @@ def main() -> int:
                 check(badge.get_attribute("data-release-state") == "verified", "verified badge missing")
                 check("/releases/tag/v0.1.2" in href, f"expected v0.1.2 release page, got {href}")
                 check("Berry AI Studio v0.1.2" in page.locator('[data-slot="releaseText"]').inner_text(), "legacy package sentence missing")
+                check("Earlier build" in page.locator('[data-slot="releaseText"]').inner_text(), "legacy package not labelled as an earlier build")
+                check(page.locator(".status-badge").inner_text().strip() == "Legacy release", f"legacy badge: {badge.inner_text()!r}")
+            elif state == "cuevell-brand":
+                check(badge.get_attribute("data-release-state") == "verified", "current-brand badge missing")
+                check("/releases/tag/v0.3.0" in href, f"expected v0.3.0 release page, got {href}")
+                check("Cuevell v0.3.0" in page.locator('[data-slot="releaseText"]').inner_text(), "current-brand package sentence missing")
+                check("legacy" not in page.locator('[data-slot="releaseText"]').inner_text().lower(), "current Cuevell package described as legacy")
+                check(badge.inner_text().strip() == "Verified on GitHub Releases", f"current-brand badge: {badge.inner_text()!r}")
             else:
                 check(badge.get_attribute("data-release-state") in ("missing", "unavailable"), f"badge state for {state}")
                 check(href == "https://github.com/BerryUIKI/Cuevell/releases", f"fallback link should be the releases list, got {href}")

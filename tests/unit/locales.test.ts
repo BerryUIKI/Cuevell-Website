@@ -45,15 +45,38 @@ test('resolveLocale maps browser tags to supported locales', () => {
   assert.equal(resolveLocale(null), null);
 });
 
-test('verified release renders the legacy v0.1.2 status sentence', () => {
+test('a legacy Berry AI Studio package is labelled as legacy in every locale', () => {
+  const current: ReleaseState = {
+    ...verified,
+    release: {
+      ...verified.release,
+      tag: 'v0.3.0',
+      brand: 'cuevell',
+      packageName: 'Cuevell',
+      pageUrl: 'https://github.com/BerryUIKI/Cuevell/releases/tag/v0.3.0',
+      artifact: { ...verified.release.artifact, name: 'Cuevell-v0.3.0-windows-x64.zip' },
+    },
+  };
   for (const locale of LOCALE_CODES) {
-    const view = buildDownloadView(getCopy(locale), verified);
-    assert.equal(view.kind, 'verified', locale);
-    assert.match(view.text, /v0\.1\.2/, locale);
-    assert.match(view.text, /Berry AI Studio/, locale);
-    assert.equal(view.href, 'https://github.com/BerryUIKI/Cuevell/releases/tag/v0.1.2');
-    assert.match(view.linkText, /v0\.1\.2/, locale);
+    const copy = getCopy(locale);
+    const legacy = buildDownloadView(copy, verified);
+    assert.equal(legacy.kind, 'verified', locale);
+    assert.equal(legacy.brand, 'legacy', locale);
+    assert.equal(legacy.badge, copy.release.legacyBadge, locale);
+    assert.notEqual(legacy.badge, copy.release.verifiedBadge, `${locale} legacy badge`);
+    assert.match(legacy.text, /v0\.1\.2/, locale);
+    assert.match(legacy.text, /Berry AI Studio/, locale);
+    assert.match(legacy.linkText, /Berry AI Studio v0\.1\.2/, locale);
+    assert.equal(legacy.href, 'https://github.com/BerryUIKI/Cuevell/releases/tag/v0.1.2');
+
+    const fresh = buildDownloadView(copy, current);
+    assert.equal(fresh.brand, 'cuevell', locale);
+    assert.equal(fresh.badge, copy.release.verifiedBadge, locale);
+    assert.equal(fresh.text, copy.release.verifiedText.split('{name}').join('Cuevell').split('{version}').join('v0.3.0'), locale);
+    assert.equal(fresh.linkText, copy.release.linkTemplate.split('{version}').join('v0.3.0'), locale);
   }
+  // Legacy copy never claims the package is the upcoming Cuevell Desktop.
+  assert.match(buildDownloadView(getCopy('en'), verified).text, /not the upcoming Cuevell Desktop/);
   assert.equal(releaseMeta(verified), 'Berry-AI-Studio-v0.1.2-windows-x64.zip · 226 MB');
 });
 
