@@ -1,0 +1,50 @@
+---
+/**
+ * Renders a responsive `<picture>` from generated AVIF/WebP sources.
+ */
+import type { PictureSources } from '../lib/artwork.ts';
+
+interface Props {
+  sources: PictureSources;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'auto' | 'sync';
+  id?: string;
+  hidden?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const {
+  sources,
+  alt,
+  sizes,
+  class: className,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  decoding = 'async',
+  id,
+  hidden = false,
+  width,
+  height,
+} = Astro.props;
+const imgWidth = width ?? sources.width;
+const imgHeight = height ?? sources.height;
+---
+
+<picture class={className} id={id} hidden={hidden}>
+  <source type="image/avif" srcset={sources.avifSrcset} sizes={sizes} />
+  <source type="image/webp" srcset={sources.webpSrcset} sizes={sizes} />
+  <img
+    src={sources.fallback}
+    width={imgWidth}
+    height={imgHeight}
+    alt={alt}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={decoding}
+  />
+</picture>

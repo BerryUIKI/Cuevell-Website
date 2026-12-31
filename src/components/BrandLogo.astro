@@ -1,0 +1,22 @@
+---
+/**
+ * Theme-aware Cuevell logo. Uses the approved primary (light) and reverse
+ * (dark) SVGs; CSS decides which one is visible so there is no flash and no
+ * JavaScript dependency.
+ */
+import logoPrimary from '../assets/brand/logo-primary.svg';
+import logoReverse from '../assets/brand/logo-reverse.svg';
+
+interface Props {
+  /** Accessible name. Pass an empty string when a nearby label already names Cuevell. */
+  label?: string;
+  class?: string;
+}
+
+const { label = 'Cuevell', class: className = '' } = Astro.props;
+---
+
+<span class:list={['brand', className]}>
+  <img class="logo-on-light" src={logoPrimary.src} width="419" height="90" alt={label} decoding="async" />
+  <img class="logo-on-dark" src={logoReverse.src} width="419" height="90" alt={label} decoding="async" />
+</span>

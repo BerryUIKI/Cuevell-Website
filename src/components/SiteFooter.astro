@@ -1,0 +1,18 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { LINKS } from '../content/site.ts';
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<footer class="wrap">
+  <BrandLogo />
+  <a href={LINKS.docs}>{copy.docs}</a>
+  <a href={LINKS.accountConsole}>{copy.account}</a>
+  <a href={LINKS.productRepo}>{copy.github}</a>
+</footer>

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Generated sources and public assets (rebuilt by `npm run prepare:data`)
+src/assets/fonts/generated/
+src/assets/artwork/generated/
+src/generated/
+public/
+
+# Test and tooling artifacts
+tests/e2e/artifacts/
+tests/e2e/.screenshots/
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment
+.env
+.env.*
+!.env.example

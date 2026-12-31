@@ -1,0 +1,34 @@
+---
+import { buildDownloadView, release, releaseMeta, type ReleaseState } from '../lib/release.ts';
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+  state?: ReleaseState;
+}
+
+const { copy, state = release } = Astro.props;
+const view = buildDownloadView(copy, state);
+const meta = releaseMeta(state);
+---
+
+<section id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <small>
+      <span>WINDOWS &nbsp;/ &nbsp; x64</span>
+      <span class="status-badge" data-release-state={view.kind}>{view.badge}</span>
+    </small>
+    <h2 id="download-title" data-slot="download">{copy.downloadTitle}</h2>
+    <p data-slot="releaseText">{view.text}</p>
+    {
+      meta && (
+        <p class="release-meta" data-slot="releaseMeta">
+          {meta}
+        </p>
+      )
+    }
+    <a class="button" href={view.href} data-slot="releaseLink" rel="noopener">
+      {view.linkText}
+    </a>
+  </div>
+</section>

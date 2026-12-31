@@ -1,0 +1,53 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { LINKS, STORAGE_KEYS } from '../content/site.ts';
+import { LOCALE_CODES, type Locale, type LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+  locale: Locale;
+}
+
+const { copy, locale } = Astro.props;
+const languageNames: Record<Locale, string> = {
+  en: 'EN',
+  'zh-Hans': '简中',
+  'zh-Hant': '繁中',
+  ja: '日本語',
+};
+const themeOrder = ['system', 'light', 'dark'] as const;
+---
+
+<header class="wrap">
+  <a class="brand-link" href="#top" aria-label="Cuevell">
+    <BrandLogo label="" />
+  </a>
+  <nav aria-label={copy.navLabel}>
+    <a href="#studio">{copy.navProduct}</a>
+    <a href="#work">{copy.navWork}</a>
+    <a href="#pricing">{copy.navPricing}</a>
+    <a href={LINKS.productRepo}>{copy.github}</a>
+    <a class="nav-account" href={LINKS.accountConsole}>{copy.account}</a>
+  </nav>
+  <div class="tools">
+    <select id="locale" aria-label={copy.languageLabel} data-storage-key={STORAGE_KEYS.locale}>
+      {
+        LOCALE_CODES.map((code) => (
+          <option value={code} selected={code === locale}>
+            {languageNames[code]}
+          </option>
+        ))
+      }
+    </select>
+    <select id="theme" aria-label={copy.themeLabel} data-storage-key={STORAGE_KEYS.theme}>
+      {
+        themeOrder.map((choice) => (
+          <option value={choice} selected={choice === 'system'}>
+            {copy.themeOptions[choice]}
+          </option>
+        ))
+      }
+    </select>
+    <a class="account" href={LINKS.accountConsole}>{copy.account}</a>
+  </div>
+</header>

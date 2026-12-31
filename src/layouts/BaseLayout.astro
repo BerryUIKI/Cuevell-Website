@@ -1,0 +1,77 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import type { LocaleCopy } from '../content/locales/index.ts';
+import { SITE_BASE, asset } from '../lib/release.ts';
+import { STORAGE_KEYS } from '../content/site.ts';
+
+interface Props {
+  copy: LocaleCopy;
+  /** Locale served in the static HTML. */
+  locale: string;
+  title?: string;
+  description?: string;
+  ogLocale: string;
+  /** Absolute site origin including base path, e.g. https://example.com/site */
+  siteOrigin: string;
+}
+
+const { copy, locale, title = copy.metaTitle, description = copy.metaDescription, ogLocale, siteOrigin } = Astro.props;
+const canonical = `${siteOrigin}/`;
+const ogImage = `${siteOrigin}/og-image.jpg`;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0038ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href={asset('favicon-32x32.png')} sizes="32x32" type="image/png" />
+    <link rel="icon" href={asset('favicon-16x16.png')} sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cuevell" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content={copy.ogImageAlt} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={copy.ogImageAlt} />
+
+    <script is:inline define:vars={{ base: SITE_BASE, localeKey: STORAGE_KEYS.locale, themeKey: STORAGE_KEYS.theme }}>
+      // Apply the persisted theme and locale before first paint to avoid a flash.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem(themeKey);
+          if (theme === 'light' || theme === 'dark' || theme === 'system') root.setAttribute('data-theme', theme);
+          var locale = localStorage.getItem(localeKey) || new URLSearchParams(location.search).get('lang');
+          if (/^(en|zh-Hans|zh-Hant|ja)$/.test(locale || '')) {
+            root.setAttribute('lang', locale);
+            root.setAttribute('data-locale', locale);
+          }
+        } catch (error) {
+          /* Storage can be disabled; the server-rendered defaults remain valid. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

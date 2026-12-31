@@ -1,0 +1,29 @@
+{
+  "name": "cuevell-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static public website for Cuevell Desktop.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run prepare:data && astro dev",
+    "build": "npm run prepare:data && astro build && node scripts/build-sw.mjs",
+    "preview": "astro preview",
+    "prepare:data": "node scripts/build-release.mjs && node scripts/build-fonts.mjs && node scripts/build-artwork.mjs && node scripts/build-static.mjs",
+    "release": "node scripts/build-release.mjs",
+    "fonts": "node scripts/build-fonts.mjs",
+    "artwork": "node scripts/build-artwork.mjs",
+    "static": "node scripts/build-static.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.{mjs,ts}\"",
+    "test:e2e": "python tests/e2e/run.py",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "astro": "7.5.5",
+    "sharp": "0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "5.9.3"
+  }
+}

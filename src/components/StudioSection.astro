@@ -1,0 +1,108 @@
+---
+import ResponsivePicture from './ResponsivePicture.astro';
+import BrandLogo from './BrandLogo.astro';
+import { PANEL_NAMES, panelSources, triptychSources } from '../lib/artwork.ts';
+import { STUDIO } from '../content/site.ts';
+import type { LocaleCopy } from '../content/locales/index.ts';
+
+interface Props {
+  copy: LocaleCopy;
+}
+
+const { copy } = Astro.props;
+const panels = PANEL_NAMES.map((name) => ({ name, sources: panelSources(name) }));
+const triptych = triptychSources();
+---
+
+<section id="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <small>01 &nbsp; / &nbsp; STUDIO</small>
+    <h2 id="studio-title" data-slot="studio">{copy.studioTitle}</h2>
+    <div class="modes" role="group" aria-label={copy.modesLabel}>
+      <button type="button" data-mode="0" aria-pressed="false">Chat</button>
+      <button type="button" data-mode="1" aria-pressed="true">Native</button>
+      <button type="button" data-mode="2" aria-pressed="false">Canvas</button>
+    </div>
+    <p id="modeCopy" aria-live="polite" data-slot="modeCopy">{copy.modes[1]}</p>
+
+    <div class="window" data-mode="1">
+      <div class="bar">
+        <BrandLogo label="" />
+        <b id="modeTitle">Native</b>
+        <span>SIROCCO &nbsp; / &nbsp; 03</span>
+      </div>
+      <div class="desk">
+        <div class="artboard">
+          <figure class="photo" id="photo">
+            {
+              panels.map((panel, index) => (
+                <picture data-frame={index} hidden={index !== 1}>
+                  <source type="image/avif" srcset={panel.sources.avifSrcset} sizes="(max-width: 760px) 89vw, 512px" />
+                  <source type="image/webp" srcset={panel.sources.webpSrcset} sizes="(max-width: 760px) 89vw, 512px" />
+                  <img
+                    src={panel.sources.fallback}
+                    width={panel.sources.width}
+                    height={panel.sources.height}
+                    alt={copy.frameAltTemplate.replace('{frame}', copy.frames[index] ?? '')}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              ))
+            }
+            <picture data-wide hidden>
+              <source type="image/avif" srcset={triptych.avifSrcset} sizes="(max-width: 760px) 85vw, 960px" />
+              <source type="image/webp" srcset={triptych.webpSrcset} sizes="(max-width: 760px) 85vw, 960px" />
+              <img
+                src={triptych.fallback}
+                width={triptych.width}
+                height={triptych.height}
+                alt={copy.galleryAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        </div>
+        <aside>
+          <small id="panelLabel">02 &nbsp; / &nbsp; {copy.frames[1]}</small>
+          <p id="brief">{copy.brief[1]}</p>
+          <div id="rows">
+            <div class="line">{STUDIO.resolution}</div>
+            <div class="line">Seed &nbsp; 0482</div>
+            <div class="line">Steps &nbsp; 04</div>
+          </div>
+          <div class="thumbs" role="group" aria-label={copy.framesLabel}>
+            {
+              panels.map((panel, index) => (
+                <button
+                  type="button"
+                  data-frame={index}
+                  aria-pressed={index === 1 ? 'true' : 'false'}
+                  aria-label={copy.frames[index]}
+                >
+                  <picture>
+                    <source type="image/avif" srcset={panel.sources.avifSrcset} sizes="130px" />
+                    <source type="image/webp" srcset={panel.sources.webpSrcset} sizes="130px" />
+                    <img
+                      src={panel.sources.fallback}
+                      width={panel.sources.width}
+                      height={panel.sources.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              ))
+            }
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="caption">
+      <span data-slot="demo">{copy.demo}</span>
+      <span id="counter">02 &nbsp;/ &nbsp;03</span>
+    </div>
+  </div>
+</section>
