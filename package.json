@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "npm run prepare:data && astro dev",
-    "build": "npm run prepare:data && astro build && node scripts/build-sw.mjs",
+    "build": "npm run prepare:data && astro build && node scripts/build-sw.mjs && node scripts/build-sw.mjs --verify",
     "preview": "astro preview",
     "prepare:data": "node scripts/build-release.mjs && node scripts/build-fonts.mjs && node scripts/build-artwork.mjs && node scripts/build-static.mjs",
     "release": "node scripts/build-release.mjs",
