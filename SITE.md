@@ -15,6 +15,17 @@ npm run test:unit               # release-verification and locale unit tests
 npm run test:e2e                # Playwright review of dist/ (needs `uv` and Edge or Chromium)
 ```
 
+Review the release fallback states by building with a fixture source, then passing the same label:
+
+```bash
+CUEVELL_RELEASES_SOURCE=tests/fixtures/releases-missing.json npm run build
+uv run --with playwright python tests/e2e/review_site.py --state missing
+CUEVELL_RELEASES_SOURCE=unavailable npm run build
+uv run --with playwright python tests/e2e/review_site.py --state unavailable
+```
+
+Fixtures live in `tests/fixtures/`: `releases-verified.json` (legacy v0.1.2), `releases-cuevell-brand.json` (current-brand package), `releases-missing.json` (prerelease only) and `releases-no-windows-artifact.json` (source archive only).
+
 `npm run build` runs `prepare:data` first:
 
 1. `scripts/build-release.mjs` resolves the Windows release state (see below).
