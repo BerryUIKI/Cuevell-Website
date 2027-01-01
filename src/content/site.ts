@@ -9,7 +9,7 @@ export const LINKS = {
   productRepo: 'https://github.com/BerryUIKI/Cuevell',
   releases: 'https://github.com/BerryUIKI/Cuevell/releases',
   docs: 'https://github.com/BerryUIKI/Cuevell#readme',
-  accountConsole: 'https://api.cowbot.top/console/',
+  accountConsole: 'https://api.cuevell.com/console/',
   brandIdentity: 'https://github.com/BerryUIKI/Cuevell-Brand-Identity',
 } as const;
 
